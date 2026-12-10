@@ -62,14 +62,13 @@
   padding: 4px;
   list-style: none;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
   scroll-padding-inline: 4px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scrollbar-width: none;
 }
 
 .qhp-track::-webkit-scrollbar { display: none; }
-.qhp-slide { flex: 0 0 calc((100% - 2 * var(--qhp-gap)) / 3); min-width: 0; scroll-snap-align: start; }
+.qhp-slide { flex: 0 0 calc((100% - 2 * var(--qhp-gap)) / 3); min-width: 0; }
 
 .qhp .qhp-card {
   display: grid;
@@ -189,6 +188,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .qhp-track { scroll-behavior: auto; }
+  .qhp-slide--clone { display: none; }
   .qhp-card img { transition: none; }
   .qhp-card:hover img { transform: none; }
 }

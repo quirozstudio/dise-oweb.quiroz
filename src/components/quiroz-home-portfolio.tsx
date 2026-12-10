@@ -5,12 +5,12 @@ import './quiroz-home-portfolio.css'
 
 const base = import.meta.env.BASE_URL
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, clone = false }: { project: Project; clone?: boolean }) {
   const [failed, setFailed] = useState(false)
 
   if (!project.href) {
     return (
-      <li className="qhp-slide">
+      <li className={'qhp-slide' + (clone ? ' qhp-slide--clone' : '')} aria-hidden={clone || undefined}>
         <article className="qhp-card qhp-card-description">
           {project.image && <img className="qhp-card-description-image" src={base + project.image.slice(1)} alt={project.alt} loading="lazy" decoding="async" />}
           <div className="qhp-card-description-copy">
@@ -27,9 +27,9 @@ function ProjectCard({ project }: { project: Project }) {
   const href = project.href.startsWith('/') ? base + project.href.slice(1) : project.href
 
   return (
-    <li className="qhp-slide">
+    <li className={'qhp-slide' + (clone ? ' qhp-slide--clone' : '')} aria-hidden={clone || undefined}>
       <article className="qhp-card">
-        <a className="qhp-card-main" href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined}>
+        <a className="qhp-card-main" href={href} target={external ? '_blank' : undefined} rel={external ? 'noreferrer' : undefined} tabIndex={clone ? -1 : undefined}>
           <span className="qhp-card-media">
             {failed || !project.image ? (
               <span className="qhp-card-placeholder" aria-hidden="true"><PanelsTopLeft /></span>
@@ -48,7 +48,7 @@ function ProjectCard({ project }: { project: Project }) {
             <ul className="qhp-card-actions" aria-label={'Enlaces de ' + project.name}>
               {project.actions.map(action => (
                 <li key={action.label}>
-                  <a href={action.href} target="_blank" rel="noreferrer" aria-label={action.label + ' de ' + project.name}>
+                  <a href={action.href} target="_blank" rel="noreferrer" tabIndex={clone ? -1 : undefined} aria-label={action.label + ' de ' + project.name}>
                     {action.label} <ArrowUpRight aria-hidden="true" />
                   </a>
                 </li>
@@ -65,29 +65,28 @@ function PortfolioRow({ id, title, items }: { id: string; title: string; items: 
   const isHovered = useRef(false)
   const hasFocus = useRef(false)
   const pausedRef = useRef(false)
-  const [edges, setEdges] = useState({ atStart: true, atEnd: false })
+  const loopWidth = useRef(0)
   const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     const list = track.current
     if (!list) return
 
-    function update() {
-      if (!list) return
-      const atStart = list.scrollLeft <= 2
-      const atEnd = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2
-      setEdges(previous => previous.atStart === atStart && previous.atEnd === atEnd ? previous : { atStart, atEnd })
+    function measureLoop() {
+      const currentList = track.current
+      if (!currentList) return
+      const firstClone = currentList.children[items.length] as HTMLElement | undefined
+      const first = currentList.children[0] as HTMLElement | undefined
+      loopWidth.current = firstClone && first ? firstClone.offsetLeft - first.offsetLeft : 0
     }
 
-    update()
-    list.addEventListener('scroll', update, { passive: true })
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update)
+    measureLoop()
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measureLoop)
     observer?.observe(list)
-    if (!observer) window.addEventListener('resize', update)
+    if (!observer) window.addEventListener('resize', measureLoop)
     return () => {
-      list.removeEventListener('scroll', update)
       observer?.disconnect()
-      if (!observer) window.removeEventListener('resize', update)
+      if (!observer) window.removeEventListener('resize', measureLoop)
     }
   }, [items.length])
 
@@ -100,24 +99,21 @@ function PortfolioRow({ id, title, items }: { id: string; title: string; items: 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (!list || items.length < 2 || reduceMotion.matches) return
 
-    const advance = () => {
-      if (pausedRef.current || isHovered.current || hasFocus.current) return
+    let frame = 0
+    let previousTime = performance.now()
 
-      const first = list.children[0]?.getBoundingClientRect()
-      const second = list.children[1]?.getBoundingClientRect()
-      if (!first || !second) return
-
-      const step = second.left - first.left
-      const lastPosition = list.scrollWidth - list.clientWidth
-      if (list.scrollLeft >= lastPosition - 2) {
-        list.scrollTo({ left: 0, behavior: 'smooth' })
-      } else {
-        list.scrollBy({ left: step, behavior: 'smooth' })
+    const animate = (time: number) => {
+      const elapsed = Math.min(time - previousTime, 50)
+      previousTime = time
+      if (!pausedRef.current && !isHovered.current && !hasFocus.current && loopWidth.current > 0) {
+        list.scrollLeft += elapsed * .018
+        if (list.scrollLeft >= loopWidth.current) list.scrollLeft -= loopWidth.current
       }
+      frame = window.requestAnimationFrame(animate)
     }
 
-    const interval = window.setInterval(advance, 5200)
-    return () => window.clearInterval(interval)
+    frame = window.requestAnimationFrame(animate)
+    return () => window.cancelAnimationFrame(frame)
   }, [items.length])
 
   function move(direction: -1 | 1) {
@@ -125,7 +121,9 @@ function PortfolioRow({ id, title, items }: { id: string; title: string; items: 
     if (!list || list.children.length < 2) return
     const first = list.children[0].getBoundingClientRect()
     const second = list.children[1].getBoundingClientRect()
-    list.scrollBy({ left: direction * (second.left - first.left) })
+    const step = second.left - first.left
+    if (direction < 0 && list.scrollLeft <= 1 && loopWidth.current > 0) list.scrollLeft = loopWidth.current
+    list.scrollBy({ left: direction * step, behavior: 'smooth' })
   }
 
   if (items.length === 0) return null
@@ -146,10 +144,11 @@ function PortfolioRow({ id, title, items }: { id: string; title: string; items: 
         }}
       >
         {items.map(project => <ProjectCard key={project.id} project={project} />)}
+        {items.map(project => <ProjectCard key={project.id + '-clone'} project={project} clone />)}
       </ul>
       <div className="qhp-controls" role="group" aria-label={'Navegar: ' + title}>
-        <button className="qhp-arrow" type="button" onClick={() => move(-1)} aria-label="Proyectos anteriores" aria-controls={id + '-track'} disabled={edges.atStart}><ArrowLeft aria-hidden="true" /></button>
-        <button className="qhp-arrow" type="button" onClick={() => move(1)} aria-label="Más proyectos" aria-controls={id + '-track'} disabled={edges.atEnd}><ArrowRight aria-hidden="true" /></button>
+        <button className="qhp-arrow" type="button" onClick={() => move(-1)} aria-label="Proyectos anteriores" aria-controls={id + '-track'}><ArrowLeft aria-hidden="true" /></button>
+        <button className="qhp-arrow" type="button" onClick={() => move(1)} aria-label="Más proyectos" aria-controls={id + '-track'}><ArrowRight aria-hidden="true" /></button>
         <button className="qhp-pause" type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} aria-controls={id + '-track'}>
           {paused ? 'Reanudar carrusel' : 'Pausar carrusel'}
         </button>
