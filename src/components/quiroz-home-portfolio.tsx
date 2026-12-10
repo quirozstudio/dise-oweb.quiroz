@@ -62,7 +62,11 @@ function ProjectCard({ project }: { project: Project }) {
 
 function PortfolioRow({ id, title, items }: { id: string; title: string; items: readonly Project[] }) {
   const track = useRef<HTMLUListElement>(null)
+  const isHovered = useRef(false)
+  const hasFocus = useRef(false)
+  const pausedRef = useRef(false)
   const [edges, setEdges] = useState({ atStart: true, atEnd: false })
+  const [paused, setPaused] = useState(false)
 
   useEffect(() => {
     const list = track.current
@@ -87,6 +91,35 @@ function PortfolioRow({ id, title, items }: { id: string; title: string; items: 
     }
   }, [items.length])
 
+  useEffect(() => {
+    pausedRef.current = paused
+  }, [paused])
+
+  useEffect(() => {
+    const list = track.current
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (!list || items.length < 2 || reduceMotion.matches) return
+
+    const advance = () => {
+      if (pausedRef.current || isHovered.current || hasFocus.current) return
+
+      const first = list.children[0]?.getBoundingClientRect()
+      const second = list.children[1]?.getBoundingClientRect()
+      if (!first || !second) return
+
+      const step = second.left - first.left
+      const lastPosition = list.scrollWidth - list.clientWidth
+      if (list.scrollLeft >= lastPosition - 2) {
+        list.scrollTo({ left: 0, behavior: 'smooth' })
+      } else {
+        list.scrollBy({ left: step, behavior: 'smooth' })
+      }
+    }
+
+    const interval = window.setInterval(advance, 5200)
+    return () => window.clearInterval(interval)
+  }, [items.length])
+
   function move(direction: -1 | 1) {
     const list = track.current
     if (!list || list.children.length < 2) return
@@ -100,12 +133,26 @@ function PortfolioRow({ id, title, items }: { id: string; title: string; items: 
   return (
     <section className="qhp-row" aria-labelledby={id + '-title'}>
       <h3 id={id + '-title'}>{title}</h3>
-      <ul className="qhp-track" id={id + '-track'} ref={track} aria-labelledby={id + '-title'}>
+      <ul
+        className="qhp-track"
+        id={id + '-track'}
+        ref={track}
+        aria-labelledby={id + '-title'}
+        onPointerEnter={() => { isHovered.current = true }}
+        onPointerLeave={() => { isHovered.current = false }}
+        onFocusCapture={() => { hasFocus.current = true }}
+        onBlurCapture={event => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) hasFocus.current = false
+        }}
+      >
         {items.map(project => <ProjectCard key={project.id} project={project} />)}
       </ul>
       <div className="qhp-controls" role="group" aria-label={'Navegar: ' + title}>
-        <button type="button" onClick={() => move(-1)} aria-label="Proyectos anteriores" aria-controls={id + '-track'} disabled={edges.atStart}><ArrowLeft aria-hidden="true" /></button>
-        <button type="button" onClick={() => move(1)} aria-label="Más proyectos" aria-controls={id + '-track'} disabled={edges.atEnd}><ArrowRight aria-hidden="true" /></button>
+        <button className="qhp-arrow" type="button" onClick={() => move(-1)} aria-label="Proyectos anteriores" aria-controls={id + '-track'} disabled={edges.atStart}><ArrowLeft aria-hidden="true" /></button>
+        <button className="qhp-arrow" type="button" onClick={() => move(1)} aria-label="Más proyectos" aria-controls={id + '-track'} disabled={edges.atEnd}><ArrowRight aria-hidden="true" /></button>
+        <button className="qhp-pause" type="button" onClick={() => setPaused(value => !value)} aria-pressed={paused} aria-controls={id + '-track'}>
+          {paused ? 'Reanudar carrusel' : 'Pausar carrusel'}
+        </button>
       </div>
     </section>
   )
