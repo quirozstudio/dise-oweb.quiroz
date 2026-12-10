@@ -40,6 +40,8 @@
     "name": "Alsafir",
     "group": "client",
     "sector": "Hostelería · Web profesional",
+    "image": "/portfolio/alsafir-comedor.webp",
+    "alt": "Comedor del restaurante Alsafir preparado para el servicio",
     "href": "https://quirozstudio.github.io/alsafir/",
     "statement": "Una experiencia digital para presentar el restaurante, su cocina y su identidad."
   },
