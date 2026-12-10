@@ -44,6 +44,11 @@ function ProjectCard({ project, clone = false }: { project: Project; clone?: boo
           </span>
         </a>
         {project.statement && <p className="qhp-case-summary">{project.statement}</p>}
+        {project.features && (
+          <ul className="qhp-features" aria-label={'Funciones de ' + project.name}>
+            {project.features.map(feature => <li key={feature}>{feature}</li>)}
+          </ul>
+        )}
         {project.actions && (
             <ul className="qhp-card-actions" aria-label={'Enlaces de ' + project.name}>
               {project.actions.map(action => (
@@ -166,7 +171,7 @@ export function HomePortfolio({ items }: { items: readonly Project[] }) {
           <h2 id="qhp-title">Webs, cartas QR y herramientas</h2>
           <a className="qhp-all" href={base + 'proyectos/'}>Ver todos los proyectos <ArrowUpRight aria-hidden="true" /></a>
         </header>
-        <PortfolioRow id="qhp-clientes" title="Trabajos para clientes" items={items.filter(project => project.group === 'client')} />
+        <PortfolioRow id="qhp-clientes" title="Proyectos para negocios" items={items.filter(project => project.group === 'client')} />
         <PortfolioRow id="qhp-propios" title="Proyectos propios" items={items.filter(project => project.group === 'own')} />
       </div>
     </section>

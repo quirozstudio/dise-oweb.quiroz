@@ -19,9 +19,10 @@
 
 .qhp-case-summary {
   margin: 0;
-  font: 650 10px/1.4 Arial, sans-serif;
-  letter-spacing: .17em;
-  text-transform: uppercase;
+  padding: 0 16px 10px;
+  color: #f0e5d7;
+  font: 400 clamp(16px, 1.15vw, 19px)/1.2 Georgia, serif;
+  letter-spacing: -.015em;
 }
 
 .qhp-meta::after {
@@ -138,6 +139,21 @@
 .qhp .qhp-card-actions a:hover { text-decoration: underline; }
 .qhp-card-actions svg { width: 13px; height: 13px; }
 
+.qhp-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 0;
+  margin: 0;
+  padding: 0 16px 12px;
+  list-style: none;
+  color: #ddc19d;
+  font: 500 12px/1.35 Arial, sans-serif;
+  letter-spacing: .01em;
+}
+.qhp-features li { padding-inline: 9px; }
+.qhp-features li:first-child { padding-inline-start: 0; }
+.qhp-features li + li { border-inline-start: 1px solid #e4b47855; }
+
 .qhp-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-top: 16px; }
 .qhp-controls .qhp-arrow {
   display: grid;
@@ -191,12 +207,4 @@
   .qhp-slide--clone { display: none; }
   .qhp-card img { transition: none; }
   .qhp-card:hover img { transform: none; }
-}
-
-.qhp-case-summary {
-  margin: 0;
-  padding: 0 16px 12px;
-  color: #e0d4c6;
-  font-size: 14px;
-  line-height: 1.5;
 }

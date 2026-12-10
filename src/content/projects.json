@@ -7,7 +7,8 @@
     "image": "/portfolio/sabor-y-tentacion.jpg",
     "alt": "Tarta floral personalizada de Sabor y Tentación",
     "href": "https://saborytentacion.es/",
-    "statement": "Una web para presentar tartas personalizadas, mostrar sus creaciones y ayudar a cada cliente a elegir sabores y rellenos para sus celebraciones.",
+    "statement": "Una web orientada a captar consultas y encargos de tartas personalizadas.",
+    "features": ["Tartas personalizadas", "Sabores y rellenos", "Mostrar creaciones"],
     "actions": [
       {
         "label": "Web",
@@ -23,7 +24,8 @@
     "image": "/portfolio/captura-casa-paco.webp",
     "alt": "Captura de la web de Casa Paco",
     "href": "https://casapacopamplona.com/",
-    "statement": "Casa Paco necesitaba una web para presentar el restaurante y una carta que se pudiera abrir desde la mesa. Diseñé la web y la carta de San Fermín en español, inglés y francés.",
+    "statement": "Una presencia digital para descubrir el restaurante y consultar la carta desde la mesa.",
+    "features": ["Web del restaurante", "Carta QR", "Español · Inglés · Francés"],
     "actions": [
       {
         "label": "Web",
@@ -43,7 +45,8 @@
     "image": "/portfolio/alsafir-comedor.webp",
     "alt": "Comedor del restaurante Alsafir preparado para el servicio",
     "href": "https://quirozstudio.github.io/alsafir/",
-    "statement": "Una experiencia digital para presentar el restaurante, su cocina y su identidad."
+    "statement": "Una identidad digital para presentar el restaurante con la personalidad de su cocina.",
+    "features": ["Web del restaurante", "Cocina", "Identidad"]
   },
   {
     "id": "maitagarri",
@@ -54,7 +57,8 @@
     "alt": "Captura de la web del Asador Maitagarri",
     "href": "https://asadormaitagarri.com/",
     "externalHref": "https://asadormaitagarri.com/carta.html#menu",
-    "statement": "Organicé la web del asador para que sus clientes puedan consultar la carta, ver opciones para celebraciones y acceder a las reservas desde el móvil.",
+    "statement": "Una web que acompaña al cliente desde la carta hasta la reserva.",
+    "features": ["Carta online", "Celebraciones", "Reservas desde el móvil"],
     "actions": [
       {
         "label": "Web",
@@ -74,7 +78,8 @@
     "image": "/portfolio/north.webp",
     "alt": "Estructura industrial de la portada de North Division",
     "href": "https://quirozstudio.github.io/north.division/",
-    "statement": "Web en desarrollo para presentar el trabajo de North Division en ingeniería."
+    "statement": "Una web para convertir el trabajo técnico en una presentación que se entiende.",
+    "features": ["Web en desarrollo", "Presentar su trabajo", "Ingeniería"]
   },
   {
     "id": "karla-castaneda",
@@ -84,7 +89,8 @@
     "image": "/portfolio/karla-masaje.webp",
     "alt": "Karla Castañeda realizando un masaje profesional en camilla",
     "href": "https://kcmasajesybelleza.es/",
-    "statement": "Una web para presentar sus servicios de quiromasaje y facilitar el contacto."
+    "statement": "Una web que facilita conocer sus servicios y dar el primer paso.",
+    "features": ["Quiromasaje", "Servicios", "Contacto"]
   },
   {
     "id": "rasel-opinion",
@@ -94,7 +100,8 @@
     "image": "/portfolio/portada-rasel.webp",
     "alt": "Identidad gráfica de la página de opiniones de Rasel",
     "href": "https://quirozstudio.github.io/rasel.opinion/",
-    "statement": "Una página que facilita a los clientes de Rasel compartir su experiencia."
+    "statement": "Una experiencia sencilla para que la opinión de cada cliente no se pierda.",
+    "features": ["Página de reseñas", "Compartir opiniones", "Experiencia del cliente"]
   },
   {
     "id": "cony-makeup",
@@ -104,7 +111,8 @@
     "image": "/portfolio/portada-cony-makeup.webp",
     "alt": "Fotografía del portfolio de maquillaje de Constanza González",
     "href": "https://quirozstudio.github.io/cony-makeup/",
-    "statement": "Un portfolio para presentar trabajos de maquillaje y uñas y facilitar el contacto."
+    "statement": "Un portfolio que hace visible el trabajo antes de la primera cita.",
+    "features": ["Maquillaje", "Uñas", "Portfolio"]
   },
   {
     "id": "encargos-club-tenis",
@@ -113,7 +121,8 @@
     "sector": "Herramienta interna",
     "image": "/portfolio/portada-encargos-tenis.webp",
     "alt": "Pelota de tenis de bronce junto a una terminal para organizar pedidos del club",
-    "statement": "Una herramienta para registrar pedidos y consultarlos por fecha y hora desde el móvil, la barra o la cocina."
+    "statement": "Menos vueltas entre la barra y la cocina.",
+    "features": ["Registrar pedidos", "Consultar por hora", "Móvil · barra · cocina"]
   },
   {
     "id": "bodas-otazu",
