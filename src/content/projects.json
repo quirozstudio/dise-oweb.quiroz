@@ -36,6 +36,14 @@
     ]
   },
   {
+    "id": "alsafir",
+    "name": "Alsafir",
+    "group": "client",
+    "sector": "Hostelería · Web profesional",
+    "href": "https://quirozstudio.github.io/alsafir/",
+    "statement": "Una experiencia digital para presentar el restaurante, su cocina y su identidad."
+  },
+  {
     "id": "maitagarri",
     "name": "Maitagarri",
     "group": "client",

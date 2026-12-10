@@ -185,6 +185,22 @@
   gap: 7px;
 }
 
+.trusted-brands__mark--alsafir {
+  flex-direction: column;
+  gap: 5px;
+}
+
+.trusted-brands__mark--alsafir .trusted-brands__primary {
+  font: italic 400 clamp(27px, 2.8vw, 46px) / .86 Georgia, serif;
+  letter-spacing: -.08em;
+}
+
+.trusted-brands__mark--alsafir .trusted-brands__secondary {
+  font: 600 8px / 1 Arial, sans-serif;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+}
+
 .trusted-brands__mark--maitagarri .trusted-brands__primary {
   font: 600 clamp(18px, 1.7vw, 31px) / 1 Arial, sans-serif;
   letter-spacing: .19em;

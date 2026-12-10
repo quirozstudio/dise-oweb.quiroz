@@ -4,6 +4,7 @@ export type TrustedBrandStatus = 'published' | 'public-demo' | 'in-development'
 
 export type TrustedBrandVariant =
   | 'casa-paco'
+  | 'alsafir'
   | 'maitagarri'
   | 'north-division'
   | 'rasel'
@@ -49,6 +50,12 @@ const definitions: Record<string, BrandDefinition> = {
     variant: 'maitagarri',
     composition: { primary: 'MAITAGARRI', secondary: 'ASADOR' },
   },
+  alsafir: {
+    status: 'public-demo',
+    statusLabel: 'Demo pública',
+    variant: 'alsafir',
+    composition: { primary: 'Alsafir', secondary: 'Restaurante' },
+  },
   'karla-castaneda': {
     status: 'published',
     statusLabel: 'Web publicada',
@@ -91,6 +98,7 @@ const fallbackDefinition: BrandDefinition = {
 const preferredOrder = [
   'north-division',
   'casa-paco',
+  'alsafir',
   'maitagarri',
   'karla-castaneda',
   'sabor-y-tentacion',
